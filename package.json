@@ -1,0 +1,17 @@
+{
+  "name": "micro-portfolio-generator",
+  "version": "1.0.0",
+  "description": "A beautiful, lightweight client-side portfolio generator with live preview and theme customization",
+  "author": "Saif Ali Shugan (HackerZ35)",
+  "type": "module",
+  "scripts": {
+    "test": "vitest --run",
+    "test:watch": "vitest",
+    "test:ui": "vitest --ui"
+  },
+  "devDependencies": {
+    "fast-check": "^3.23.2",
+    "jsdom": "^23.2.0",
+    "vitest": "^1.6.1"
+  }
+}

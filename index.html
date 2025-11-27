@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Micro Portfolio Generator</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Left Pane: Input Form -->
+        <div class="form-pane">
+            <h1>Micro Portfolio Generator</h1>
+            <form id="portfolio-form">
+                <!-- Basic Information -->
+                <section class="form-section">
+                    <h2>Basic Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" name="name" placeholder="Your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="role">Role *</label>
+                        <input type="text" id="role" name="role" placeholder="e.g., Full Stack Developer" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="about">About</label>
+                        <textarea id="about" name="about" rows="4" placeholder="Tell us about yourself..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="photo-upload">Profile Photo</label>
+                        <input type="file" id="photo-upload" name="photo-upload" accept="image/*" class="file-input">
+                        <div class="file-upload-hint">Click to upload or drag & drop (Max 500KB)</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cv-upload">CV/Resume (Optional)</label>
+                        <input type="file" id="cv-upload" name="cv-upload" accept=".pdf,.doc,.docx" class="file-input">
+                        <div class="file-upload-hint">Upload your CV to show "Download CV" button (Max 2MB)</div>
+                    </div>
+                </section>
+
+                <!-- Skills -->
+                <section class="form-section">
+                    <h2>Skills</h2>
+                    <div class="form-group">
+                        <label for="skills">Skills (comma-separated)</label>
+                        <input type="text" id="skills" name="skills" placeholder="JavaScript, React, Node.js, CSS">
+                    </div>
+                </section>
+
+                <!-- Experience -->
+                <section class="form-section">
+                    <h2>Experience</h2>
+                    <div id="experience-container">
+                        <!-- Experience items will be added dynamically -->
+                    </div>
+                    <button type="button" id="add-experience-btn" class="btn-secondary">+ Add Experience</button>
+                </section>
+
+                <!-- Education -->
+                <section class="form-section">
+                    <h2>Education</h2>
+                    <div id="education-container">
+                        <!-- Education items will be added dynamically -->
+                    </div>
+                    <button type="button" id="add-education-btn" class="btn-secondary">+ Add Education</button>
+                </section>
+
+                <!-- Projects -->
+                <section class="form-section">
+                    <h2>Projects</h2>
+                    <div id="projects-container">
+                        <!-- Projects will be added dynamically -->
+                    </div>
+                    <button type="button" id="add-project-btn" class="btn-secondary">+ Add Project</button>
+                </section>
+
+                <!-- Social Links -->
+                <section class="form-section">
+                    <h2>Social Links</h2>
+                    
+                    <div class="form-group">
+                        <label for="facebook">Facebook URL</label>
+                        <input type="url" id="facebook" name="facebook" placeholder="https://facebook.com/username">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="twitter">Twitter URL</label>
+                        <input type="url" id="twitter" name="twitter" placeholder="https://twitter.com/username">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="linkedin">LinkedIn URL</label>
+                        <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/username">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="your.email@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="website">Website URL</label>
+                        <input type="url" id="website" name="website" placeholder="https://yourwebsite.com">
+                    </div>
+                </section>
+
+                <!-- Export Button -->
+                <div class="form-actions">
+                    <button type="button" id="export-btn" class="btn-primary">Export Portfolio</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Right Pane: Live Preview -->
+        <div class="preview-pane">
+            <!-- Floating Customization Controls -->
+            <div class="customization-controls">
+                <!-- Theme Switcher -->
+                <button class="control-btn" id="theme-btn" title="Change Theme">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 2 L12 12 L17 7"/>
+                    </svg>
+                </button>
+                
+                <!-- Font Switcher -->
+                <button class="control-btn" id="font-btn" title="Change Font">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 7V4h16v3M9 20h6M12 4v16"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Theme Popup -->
+            <div class="theme-popup" id="theme-popup" style="display: none;">
+                <div class="popup-header">Choose Theme</div>
+                <div class="theme-grid">
+                    <div class="theme-option" data-theme="purple-dream">
+                        <div class="theme-preview" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)"></div>
+                        <span>Purple Dream</span>
+                    </div>
+                    <div class="theme-option" data-theme="ocean-breeze">
+                        <div class="theme-preview" style="background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%)"></div>
+                        <span>Ocean Breeze</span>
+                    </div>
+                    <div class="theme-option" data-theme="sunset-glow">
+                        <div class="theme-preview" style="background: linear-gradient(135deg, #ea580c 0%, #f97316 100%)"></div>
+                        <span>Sunset Glow</span>
+                    </div>
+                    <div class="theme-option" data-theme="forest-mist">
+                        <div class="theme-preview" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%)"></div>
+                        <span>Forest Mist</span>
+                    </div>
+                    <div class="theme-option" data-theme="midnight-sky">
+                        <div class="theme-preview" style="background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%)"></div>
+                        <span>Midnight Sky</span>
+                    </div>
+                    <div class="theme-option" data-theme="cherry-blossom">
+                        <div class="theme-preview" style="background: linear-gradient(135deg, #db2777 0%, #ec4899 100%)"></div>
+                        <span>Cherry Blossom</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Font Popup -->
+            <div class="font-popup" id="font-popup" style="display: none;">
+                <div class="popup-header">Choose Font</div>
+                <div class="font-options">
+                    <div class="font-option" data-font="system" style="font-family: -apple-system, sans-serif">System Default</div>
+                    <div class="font-option" data-font="inter" style="font-family: 'Inter', sans-serif">Inter - Modern</div>
+                    <div class="font-option" data-font="poppins" style="font-family: 'Poppins', sans-serif">Poppins - Friendly</div>
+                    <div class="font-option" data-font="playfair" style="font-family: 'Playfair Display', serif">Playfair - Elegant</div>
+                    <div class="font-option" data-font="mono" style="font-family: 'Roboto Mono', monospace">Roboto Mono - Tech</div>
+                </div>
+            </div>
+            
+            <div class="preview-container">
+                <!-- Header Section -->
+                <header id="preview-header" class="preview-section">
+                    <div class="header-content">
+                        <div id="preview-photo-container" class="photo-container"></div>
+                        <div class="header-text">
+                            <h1 id="preview-name">Your Name</h1>
+                            <p id="preview-role" class="role">Your Role</p>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- About Section -->
+                <section id="preview-about" class="preview-section">
+                    <h2>About</h2>
+                    <p id="preview-about-text">Your about text will appear here...</p>
+                </section>
+
+                <!-- Skills Section -->
+                <section id="preview-skills" class="preview-section">
+                    <h2>Skills</h2>
+                    <div id="preview-skills-container" class="skills-container">
+                        <!-- Skill tags will be rendered here -->
+                    </div>
+                </section>
+
+                <!-- Experience Section -->
+                <section id="preview-experience" class="preview-section">
+                    <h2>Experience</h2>
+                    <div id="preview-experience-container" class="experience-container">
+                        <!-- Experience items will be rendered here -->
+                    </div>
+                </section>
+
+                <!-- Education Section -->
+                <section id="preview-education" class="preview-section">
+                    <h2>Education</h2>
+                    <div id="preview-education-container" class="education-container">
+                        <!-- Education items will be rendered here -->
+                    </div>
+                </section>
+
+                <!-- Projects Section -->
+                <section id="preview-projects" class="preview-section">
+                    <h2>Projects</h2>
+                    <div id="preview-projects-container" class="projects-container">
+                        <!-- Project cards will be rendered here -->
+                    </div>
+                </section>
+
+                <!-- Footer Section -->
+                <footer id="preview-footer" class="preview-section">
+                    <div id="preview-social-container" class="social-container">
+                        <!-- Social icons will be rendered here -->
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer Credit Bar -->
+    <div class="app-footer">
+        <div class="footer-content">
+            <span class="footer-text">© 2024 Micro Portfolio Generator</span>
+            <span class="footer-divider">•</span>
+            <span class="footer-text">Made with <span class="heart">♥</span> by <strong>HackerZ35</strong></span>
+            <span class="footer-divider">•</span>
+            <span class="footer-text">All Rights Reserved</span>
+        </div>
+    </div>
+
+    <!-- JSZip Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    
+    <!-- Application Script -->
+    <script src="script.js"></script>
+    
+    <!-- Enhancements Script - Simple Working Version -->
+    <script src="enhancements-simple.js"></script>
+    
+    <!-- Credits -->
+    <!-- Micro Portfolio Generator v1.0.0 -->
+    <!-- Created by Saif Ali Shugan (HackerZ35) -->
+    <!-- https://github.com/YOUR-USERNAME/micro-portfolio-generator -->
+</body>
+</html>

@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test coverage
+coverage/
+
+# Build outputs (if any)
+dist/
+build/
+
+# Environment variables
+.env
+.env.local
+
+# Kiro specific
+.kiro/
+
+# Temporary files
+*.tmp
+*.temp
